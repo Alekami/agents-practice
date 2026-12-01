@@ -1,0 +1,120 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "transport": "stdio",
+  "calls": [
+    {
+      "tool": "read_articles",
+      "arguments": {
+        "": ""
+      },
+      "status": "success"
+    },
+    {
+      "tool": "summarize_article",
+      "arguments": {
+        "article_id": "1"
+      },
+      "status": "success"
+    },
+    {
+      "tool": "summarize_article",
+      "arguments": {
+        "article_id": "2"
+      },
+      "status": "success"
+    },
+    {
+      "tool": "read_articles",
+      "arguments": {},
+      "status": "success"
+    },
+    {
+      "tool": "summarize_article",
+      "arguments": {
+        "article_id": "3"
+      },
+      "status": "success"
+    },
+    {
+      "tool": "summarize_article",
+      "arguments": {
+        "article_id": "4"
+      },
+      "status": "success"
+    },
+    {
+      "tool": "read_articles",
+      "arguments": {},
+      "status": "success"
+    },
+    {
+      "tool": "summarize_article",
+      "arguments": {
+        "article_id": "5"
+      },
+      "status": "success"
+    },
+    {
+      "tool": "summarize_article",
+      "arguments": {
+        "article_id": "6"
+      },
+      "status": "success"
+    },
+    {
+      "tool": "read_articles",
+      "arguments": {},
+      "status": "success"
+    },
+    {
+      "tool": "summarize_article",
+      "arguments": {
+        "article_id": "7"
+      },
+      "status": "success"
+    },
+    {
+      "tool": "summarize_article",
+      "arguments": {
+        "article_id": "8"
+      },
+      "status": "success"
+    },
+    {
+      "tool": "read_articles",
+      "arguments": {},
+      "status": "success"
+    },
+    {
+      "tool": "summarize_article",
+      "arguments": {
+        "article_id": "9"
+      },
+      "status": "success"
+    },
+    {
+      "tool": "summarize_article",
+      "arguments": {
+        "article_id": "10"
+      },
+      "status": "success"
+    },
+    {
+      "tool": "read_articles",
+      "arguments": {},
+      "status": "success"
+    },
+    {
+      "tool": "summarize_article",
+      "arguments": {
+        "article_id": "1"
+      },
+      "status": "success"
+    },
+    {
+      "tool": "save_summaries",
+      "arguments": {},
+      "status": "success"
+    }
+  ]
+}
