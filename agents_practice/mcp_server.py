@@ -28,7 +28,7 @@ def build_server(input_path: Path, output_path: Path, model: str) -> FastMCP:
         }
 
     @server.tool()
-    async def summarize_article(article_id: str) -> dict[str, str]:
+    async def summarize_article(article_id: str) -> dict[str, str | list[str]]:
         """Суммаризируй одну статью по её точному id из read_articles."""
         if articles is None:
             raise ValueError("Сначала вызови read_articles.")
@@ -39,7 +39,11 @@ def build_server(input_path: Path, output_path: Path, model: str) -> FastMCP:
                 summaries[article_id] = await summarize(summarizer, articles[article_id])
             except APIError as error:
                 raise RuntimeError(api_error_message(error)) from None
-        return {"id": article_id, "status": "summarized"}
+        return {
+            "id": article_id,
+            "status": "summarized",
+            "remaining_ids": [key for key in articles if key not in summaries],
+        }
 
     @server.tool()
     def save_summaries() -> dict[str, int]:
