@@ -43,7 +43,9 @@ def build_graph(model: ChatGroq, tools: list):
     model_with_tools = model.bind_tools(tools, tool_choice="required", parallel_tool_calls=False)
 
     async def ask_model(state: MessagesState) -> dict:
-        messages = state["messages"]
+        history = state["messages"]
+        recent_exchanges = history[2:][-4:]
+        messages = [*history[:2], *recent_exchanges]
         for attempt in range(3):
             try:
                 response = await model_with_tools.ainvoke(
@@ -52,7 +54,7 @@ def build_graph(model: ChatGroq, tools: list):
             except APIStatusError as error:
                 if attempt == 2 or not rejected_tool_call(error):
                     raise
-                issue = "Groq отклонил вызов инструмента."
+                issue = api_error_message(error)
             else:
                 if len(response.tool_calls) == 1 and not response.invalid_tool_calls:
                     return {"messages": [response]}
@@ -64,7 +66,7 @@ def build_graph(model: ChatGroq, tools: list):
                     + " Предыдущий ответ не дал корректного действия. По результатам вызовов "
                     "выбери один следующий инструмент и передай его аргументы согласно схеме."
                 ))
-                messages = [correction, *messages[1:]]
+                messages = [correction, history[1], *recent_exchanges]
         raise RuntimeError("За три попытки модель не вернула корректный вызов инструмента.")
 
     graph = StateGraph(MessagesState)
