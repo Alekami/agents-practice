@@ -45,10 +45,12 @@ def api_error_details(error: APIStatusError) -> dict:
 
 def rejected_tool_call(error: APIStatusError) -> bool:
     details = api_error_details(error)
+    message = str(details.get("message", "")).casefold()
     return error.status_code == 400 and (
         details.get("code") in ("tool_use_failed", "failed_generation")
         or bool(details.get("failed_generation"))
-        or str(details.get("message", "")).startswith("Failed to call a function")
+        or message.startswith("failed to call a function")
+        or "did not call a tool" in message
     )
 
 
